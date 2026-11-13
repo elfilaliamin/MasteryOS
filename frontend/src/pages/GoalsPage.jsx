@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
+import { ConfirmModal } from '../components/ui/ConfirmModal';
 import {
   Target,
   Plus,
@@ -45,6 +46,7 @@ export const GoalsPage = ({
 }) => {
   const [savedFilters] = useState(getInitialGoalFilters);
   const [expandedGoalId, setExpandedGoalId] = useState(null);
+  const [goalToDelete, setGoalToDelete] = useState(null);
   const [statusFilter, setStatusFilter] = useState(savedFilters.statusFilter || 'ALL');
   const [priorityFilter, setPriorityFilter] = useState(savedFilters.priorityFilter || 'ALL');
   const [searchFilter, setSearchFilter] = useState(savedFilters.searchFilter || '');
@@ -830,7 +832,7 @@ export const GoalsPage = ({
                     </button>
 
                     <button
-                      onClick={() => onDeleteGoal(goal.id)}
+                      onClick={() => setGoalToDelete(goal)}
                       className="p-1.5 text-slate-400 hover:text-rose-500 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                       title="Delete Goal"
                     >
@@ -933,6 +935,21 @@ export const GoalsPage = ({
           })}
         </div>
       )}
+
+      {/* Delete Goal Confirmation Modal */}
+      <ConfirmModal
+        isOpen={!!goalToDelete}
+        onClose={() => setGoalToDelete(null)}
+        onConfirm={() => {
+          if (goalToDelete) {
+            onDeleteGoal(goalToDelete.id);
+            setGoalToDelete(null);
+          }
+        }}
+        title="Delete Goal"
+        message={`Are you sure you want to delete "${goalToDelete?.title}"? All assigned tasks will be unlinked, and this goal cannot be recovered.`}
+        confirmText="Delete Goal"
+      />
     </div>
   );
 };

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Modal } from '../ui/Modal';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
+import { ConfirmModal } from '../ui/ConfirmModal';
 import { AlertCircle, Check, Clock, Trash2, Pause, Play } from 'lucide-react';
 
 const colorPresets = [
@@ -59,13 +60,17 @@ const HabitFormContent = ({ habit, onSubmit, onDelete, onClose }) => {
   const [isPaused, setIsPaused] = useState(Boolean(habit?.is_paused));
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
-  const handleDelete = () => {
+  const handleDeleteClick = () => {
     if (!habit?.id || !onDelete) return;
-    if (window.confirm(`Are you sure you want to delete "${habit.title}"? This will permanently remove its streak logs.`)) {
-      onDelete(habit.id);
-      onClose();
-    }
+    setIsConfirmOpen(true);
+  };
+
+  const handleConfirmDelete = () => {
+    onDelete(habit.id);
+    setIsConfirmOpen(false);
+    onClose();
   };
 
   const handleSubmit = async (e) => {
@@ -278,7 +283,7 @@ const HabitFormContent = ({ habit, onSubmit, onDelete, onClose }) => {
         {habit?.id && onDelete ? (
           <button
             type="button"
-            onClick={handleDelete}
+            onClick={handleDeleteClick}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-rose-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
           >
             <Trash2 size={14} />
@@ -295,6 +300,16 @@ const HabitFormContent = ({ habit, onSubmit, onDelete, onClose }) => {
           </Button>
         </div>
       </div>
+
+      {/* Delete Habit Confirmation Modal */}
+      <ConfirmModal
+        isOpen={isConfirmOpen}
+        onClose={() => setIsConfirmOpen(false)}
+        onConfirm={handleConfirmDelete}
+        title="Delete Habit"
+        message={`Are you sure you want to delete "${habit?.title}"? This will permanently remove its streak logs.`}
+        confirmText="Delete Habit"
+      />
     </form>
   );
 };

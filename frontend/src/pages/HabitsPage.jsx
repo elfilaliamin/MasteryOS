@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
+import { ConfirmModal } from '../components/ui/ConfirmModal';
 import { useAuth } from '../context/useAuth';
 import {
   Flame,
@@ -91,6 +92,7 @@ export const HabitsPage = ({
   const [selectedDayKey, setSelectedDayKey] = useState(() => formatDateKey(new Date()));
   const [mobileTab, setMobileTab] = useState('ACTIONS'); // 'ACTIONS' (Today Checklist) | 'MATRIX' (Weekly Heatmap)
   const [statusFilter, setStatusFilter] = useState('ACTIVE'); // 'ACTIVE' | 'PAUSED'
+  const [habitToDelete, setHabitToDelete] = useState(null);
 
   const todayKey = formatDateKey(new Date());
 
@@ -105,9 +107,7 @@ export const HabitsPage = ({
 
   const handleDelete = (habitId, habitTitle) => {
     if (!onDeleteHabit) return;
-    if (window.confirm(`Are you sure you want to delete "${habitTitle}"? This will permanently remove its streak history.`)) {
-      onDeleteHabit(habitId);
-    }
+    setHabitToDelete({ id: habitId, title: habitTitle });
   };
 
   // Greeting based on current time
@@ -1469,6 +1469,21 @@ export const HabitsPage = ({
           </Card>
         </div>
       </div>
+
+      {/* Delete Habit Confirmation Modal */}
+      <ConfirmModal
+        isOpen={!!habitToDelete}
+        onClose={() => setHabitToDelete(null)}
+        onConfirm={() => {
+          if (habitToDelete) {
+            onDeleteHabit(habitToDelete.id);
+            setHabitToDelete(null);
+          }
+        }}
+        title="Delete Habit"
+        message={`Are you sure you want to delete "${habitToDelete?.title}"? This will permanently remove its streak history.`}
+        confirmText="Delete Habit"
+      />
     </div>
   );
 };

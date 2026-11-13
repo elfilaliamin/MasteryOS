@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, Fragment } from 'react';
 import { createPortal } from 'react-dom';
 import { TaskCard } from '../components/tasks/TaskCard';
 import { Button } from '../components/ui/Button';
+import { ConfirmModal } from '../components/ui/ConfirmModal';
 import {
   LayoutGrid,
   List,
@@ -85,6 +86,16 @@ export const TasksPage = ({
   const [boardColLimits, setBoardColLimits] = useState({});
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
   const [isMobileSortOpen, setIsMobileSortOpen] = useState(false);
+  const [taskToDelete, setTaskToDelete] = useState(null);
+
+  const handleDeleteRequest = (taskOrId) => {
+    if (!taskOrId) return;
+    const targetTask =
+      typeof taskOrId === 'object'
+        ? taskOrId
+        : tasks.find((t) => t.id === taskOrId) || { id: taskOrId, title: 'this task' };
+    setTaskToDelete(targetTask);
+  };
 
   const handleViewModeChange = (mode) => {
     setViewMode(mode);
@@ -1038,7 +1049,7 @@ export const TasksPage = ({
                           goal={goals.find((g) => g.id === task.goal_id)}
                           course={courses.find((c) => c.id === task.course_id)}
                           onEdit={onEditTask}
-                          onDelete={onDeleteTask}
+                          onDelete={handleDeleteRequest}
                           onStatusChange={onStatusChange}
                           onDragStart={() => setDraggedTaskId(task.id)}
                           onDragEnd={() => {
@@ -1181,7 +1192,7 @@ export const TasksPage = ({
                             </button>
                             <button
                               type="button"
-                              onClick={() => onDeleteTask(task.id)}
+                              onClick={() => handleDeleteRequest(task)}
                               className="text-xs text-rose-500 hover:underline font-bold cursor-pointer"
                             >
                               Delete
@@ -1306,7 +1317,7 @@ export const TasksPage = ({
                                 Edit
                               </button>
                               <button
-                                onClick={() => onDeleteTask(task.id)}
+                                onClick={() => handleDeleteRequest(task)}
                                 className="text-xs text-rose-500 hover:underline font-bold cursor-pointer"
                               >
                                 Delete
@@ -1342,6 +1353,21 @@ export const TasksPage = ({
           )}
         </div>
       )}
+
+      {/* Delete Task Confirmation Modal */}
+      <ConfirmModal
+        isOpen={!!taskToDelete}
+        onClose={() => setTaskToDelete(null)}
+        onConfirm={() => {
+          if (taskToDelete) {
+            onDeleteTask(taskToDelete.id);
+            setTaskToDelete(null);
+          }
+        }}
+        title="Delete Task"
+        message={`Are you sure you want to delete "${taskToDelete?.title}"? This action cannot be undone.`}
+        confirmText="Delete Task"
+      />
     </div>
   );
 };

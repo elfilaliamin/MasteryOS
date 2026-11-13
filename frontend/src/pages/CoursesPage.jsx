@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
+import { ConfirmModal } from '../components/ui/ConfirmModal';
 import {
   GraduationCap,
   Plus,
@@ -42,6 +43,7 @@ export const CoursesPage = ({
   onIncrementLesson,
 }) => {
   const [savedFilters] = useState(getInitialCourseFilters);
+  const [courseToDelete, setCourseToDelete] = useState(null);
   const [searchFilter, setSearchFilter] = useState(savedFilters.searchFilter || '');
   const [statusFilter, setStatusFilter] = useState(savedFilters.statusFilter || 'ALL');
   const [sortBy, setSortBy] = useState(savedFilters.sortBy || 'default');
@@ -676,7 +678,7 @@ export const CoursesPage = ({
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            onDeleteCourse(course.id);
+                            setCourseToDelete(course);
                           }}
                           className="p-1.5 text-rose-300 hover:text-rose-100 hover:bg-rose-500/40 rounded-lg transition-colors cursor-pointer"
                           title="Delete Course"
@@ -805,6 +807,21 @@ export const CoursesPage = ({
           })}
         </div>
       )}
+
+      {/* Delete Course Confirmation Modal */}
+      <ConfirmModal
+        isOpen={!!courseToDelete}
+        onClose={() => setCourseToDelete(null)}
+        onConfirm={() => {
+          if (courseToDelete) {
+            onDeleteCourse(courseToDelete.id);
+            setCourseToDelete(null);
+          }
+        }}
+        title="Delete Course"
+        message={`Are you sure you want to delete "${courseToDelete?.title}"? This will permanently remove the course and its lesson tracking.`}
+        confirmText="Delete Course"
+      />
     </div>
   );
 };
