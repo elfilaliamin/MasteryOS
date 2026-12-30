@@ -340,7 +340,7 @@ export const TasksPage = ({
     { id: 'TODO', label: 'To Do', color: 'border-slate-300 dark:border-slate-700' },
     { id: 'IN_PROGRESS', label: 'In Progress', color: 'border-amber-400 dark:border-amber-500/40' },
     { id: 'IN_REVIEW', label: 'In Review', color: 'border-sky-400 dark:border-sky-500/40' },
-    { id: 'COMPLETED', label: 'Completed', color: 'border-[#0d8a72] dark:border-emerald-500/40' },
+    { id: 'COMPLETED', label: 'Completed', color: 'border-teal-brand dark:border-emerald-500/40' },
   ];
 
   return (
@@ -359,11 +359,10 @@ export const TasksPage = ({
           <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-1 shadow-2xs">
             <button
               onClick={() => handleViewModeChange('kanban')}
-              className={`p-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                viewMode === 'kanban'
-                  ? 'bg-[#0d8a72] text-white shadow-xs'
+              className={`p-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'kanban'
+                  ? 'bg-teal-brand text-white shadow-xs'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
+                }`}
               title="Kanban Board View"
             >
               <LayoutGrid size={15} />
@@ -371,11 +370,10 @@ export const TasksPage = ({
             </button>
             <button
               onClick={() => handleViewModeChange('list')}
-              className={`p-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                viewMode === 'list'
-                  ? 'bg-[#0d8a72] text-white shadow-xs'
+              className={`p-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'list'
+                  ? 'bg-teal-brand text-white shadow-xs'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
+                }`}
               title="List View"
             >
               <List size={15} />
@@ -416,7 +414,7 @@ export const TasksPage = ({
       <div className="hidden md:flex flex-wrap items-center justify-between gap-3 p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 flex-1 min-w-0">
           <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-400 shrink-0 mr-0.5">
-            <Filter size={15} className="text-[#0d8a72]" />
+            <Filter size={15} className="text-teal-brand" />
             <span>Filters:</span>
           </div>
 
@@ -424,11 +422,10 @@ export const TasksPage = ({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className={`text-xs rounded-xl px-2.5 py-1.5 font-semibold transition-all cursor-pointer border flex-1 sm:flex-initial min-w-[125px] max-w-[165px] truncate ${
-              statusFilter !== 'ALL' && statusFilter !== 'NOT_COMPLETED'
+            className={`text-xs rounded-xl px-2.5 py-1.5 font-semibold transition-all cursor-pointer border flex-1 sm:flex-initial min-w-[125px] max-w-[165px] truncate ${statusFilter !== 'ALL' && statusFilter !== 'NOT_COMPLETED'
                 ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700 font-bold shadow-2xs'
-                : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-[#0d8a72]'
-            }`}
+                : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-teal-brand'
+              }`}
           >
             <option value="NOT_COMPLETED">Not Completed</option>
             <option value="ALL">All Statuses</option>
@@ -442,11 +439,10 @@ export const TasksPage = ({
           <select
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className={`text-xs rounded-xl px-2.5 py-1.5 font-semibold transition-all cursor-pointer border flex-1 sm:flex-initial min-w-[115px] max-w-[155px] truncate ${
-              priorityFilter !== 'ALL'
+            className={`text-xs rounded-xl px-2.5 py-1.5 font-semibold transition-all cursor-pointer border flex-1 sm:flex-initial min-w-[115px] max-w-[155px] truncate ${priorityFilter !== 'ALL'
                 ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700 font-bold shadow-2xs'
-                : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-[#0d8a72]'
-            }`}
+                : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-teal-brand'
+              }`}
           >
             <option value="ALL">All Priorities</option>
             <option value="LOW">Low</option>
@@ -459,11 +455,10 @@ export const TasksPage = ({
           <select
             value={effectiveCategoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className={`text-xs rounded-xl px-2.5 py-1.5 font-semibold transition-all cursor-pointer border flex-1 sm:flex-initial min-w-[120px] max-w-[165px] truncate ${
-              effectiveCategoryFilter !== 'ALL'
+            className={`text-xs rounded-xl px-2.5 py-1.5 font-semibold transition-all cursor-pointer border flex-1 sm:flex-initial min-w-30 max-w-[165px] truncate ${effectiveCategoryFilter !== 'ALL'
                 ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700 font-bold shadow-2xs'
-                : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-[#0d8a72]'
-            }`}
+                : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-teal-brand'
+              }`}
           >
             <option value="ALL">All Categories</option>
             {categories.map((c) => (
@@ -478,11 +473,10 @@ export const TasksPage = ({
             <select
               value={effectiveGoalFilter}
               onChange={(e) => setGoalFilter(e.target.value)}
-              className={`text-xs rounded-xl px-2.5 py-1.5 font-semibold transition-all cursor-pointer border flex-1 sm:flex-initial min-w-[120px] max-w-[165px] truncate ${
-                effectiveGoalFilter !== 'ALL'
+              className={`text-xs rounded-xl px-2.5 py-1.5 font-semibold transition-all cursor-pointer border flex-1 sm:flex-initial min-w-30 max-w-[165px] truncate ${effectiveGoalFilter !== 'ALL'
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700 font-bold shadow-2xs'
-                  : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-[#0d8a72]'
-              }`}
+                  : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-teal-brand'
+                }`}
             >
               <option value="ALL">All Goals</option>
               {goals.map((g) => (
@@ -498,11 +492,10 @@ export const TasksPage = ({
             <select
               value={effectiveCourseFilter}
               onChange={(e) => setCourseFilter(e.target.value)}
-              className={`text-xs rounded-xl px-2.5 py-1.5 font-semibold transition-all cursor-pointer border flex-1 sm:flex-initial min-w-[120px] max-w-[165px] truncate ${
-                effectiveCourseFilter !== 'ALL'
+              className={`text-xs rounded-xl px-2.5 py-1.5 font-semibold transition-all cursor-pointer border flex-1 sm:flex-initial min-w-30 max-w-[165px] truncate ${effectiveCourseFilter !== 'ALL'
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700 font-bold shadow-2xs'
-                  : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-[#0d8a72]'
-              }`}
+                  : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-teal-brand'
+                }`}
             >
               <option value="ALL">All Courses</option>
               {courses.map((cr) => (
@@ -528,11 +521,10 @@ export const TasksPage = ({
                   setHideCompleted((prev) => !prev);
                 }
               }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border shrink-0 ${
-                isHidingCompleted
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border shrink-0 ${isHidingCompleted
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700 shadow-2xs'
                   : 'bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
-              }`}
+                }`}
               title={isHidingCompleted ? 'Completed tasks are currently hidden. Click to show.' : 'Click to hide completed tasks'}
             >
               {isHidingCompleted ? (
@@ -561,7 +553,7 @@ export const TasksPage = ({
         {/* Drag and Drop Quick Hint for Board */}
         {viewMode === 'kanban' && (
           <div className="hidden xl:flex items-center gap-1.5 ml-auto text-[11px] font-semibold text-slate-400 dark:text-slate-500 shrink-0">
-            <span className="text-[#0d8a72] dark:text-teal-400">💡</span>
+            <span className="text-teal-brand dark:text-teal-400">💡</span>
             <span>Drag & drop cards across columns to change status</span>
           </div>
         )}
@@ -580,16 +572,15 @@ export const TasksPage = ({
           <div className="flex items-center gap-3.5 flex-wrap">
             {/* Sort by */}
             <div className="flex items-center gap-1.5 text-xs">
-              <ArrowUpDown size={14} className="text-[#0d8a72] dark:text-teal-400 shrink-0" />
+              <ArrowUpDown size={14} className="text-teal-brand dark:text-teal-400 shrink-0" />
               <span className="font-bold text-slate-600 dark:text-slate-400 shrink-0">Sort:</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className={`border rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none transition-all cursor-pointer ${
-                  sortBy !== 'default'
+                className={`border rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none transition-all cursor-pointer ${sortBy !== 'default'
                     ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700 font-bold shadow-2xs'
-                    : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:border-[#0d8a72]'
-                }`}
+                    : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:border-teal-brand'
+                  }`}
               >
                 <option value="default">Default</option>
                 <option value="due_date">Due Date</option>
@@ -601,16 +592,15 @@ export const TasksPage = ({
 
             {/* Group by */}
             <div className="flex items-center gap-1.5 text-xs">
-              <Layers size={14} className="text-[#0d8a72] dark:text-teal-400 shrink-0" />
+              <Layers size={14} className="text-teal-brand dark:text-teal-400 shrink-0" />
               <span className="font-bold text-slate-600 dark:text-slate-400 shrink-0">Group:</span>
               <select
                 value={groupBy}
                 onChange={(e) => setGroupBy(e.target.value)}
-                className={`border rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none transition-all cursor-pointer ${
-                  groupBy !== 'none'
+                className={`border rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none transition-all cursor-pointer ${groupBy !== 'none'
                     ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700 font-bold shadow-2xs'
-                    : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:border-[#0d8a72]'
-                }`}
+                    : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:border-teal-brand'
+                  }`}
               >
                 <option value="none">None</option>
                 <option value="status">By Status</option>
@@ -653,17 +643,16 @@ export const TasksPage = ({
           <button
             type="button"
             onClick={() => setIsMobileFilterOpen(true)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
-              isAnyFilterActive
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer ${isAnyFilterActive
                 ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700 shadow-2xs'
                 : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-            }`}
+              }`}
             aria-label="Open filter popup"
           >
-            <Filter size={15} className={isAnyFilterActive ? 'text-[#0d8a72] dark:text-emerald-400' : 'text-slate-500'} />
+            <Filter size={15} className={isAnyFilterActive ? 'text-teal-brand dark:text-emerald-400' : 'text-slate-500'} />
             <span>Filters</span>
             {activeFiltersCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-[#0d8a72] text-white text-[10px] font-bold">
+              <span className="px-1.5 py-0.2 rounded-full bg-teal-brand text-white text-[10px] font-bold">
                 {activeFiltersCount}
               </span>
             )}
@@ -674,17 +663,16 @@ export const TasksPage = ({
             <button
               type="button"
               onClick={() => setIsMobileSortOpen(true)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
-                sortBy !== 'default' || groupBy !== 'none'
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer ${sortBy !== 'default' || groupBy !== 'none'
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700 shadow-2xs'
                   : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-              }`}
+                }`}
               aria-label="Open sorting popup"
             >
-              <ArrowUpDown size={15} className={sortBy !== 'default' || groupBy !== 'none' ? 'text-[#0d8a72] dark:text-emerald-400' : 'text-slate-500'} />
+              <ArrowUpDown size={15} className={sortBy !== 'default' || groupBy !== 'none' ? 'text-teal-brand dark:text-emerald-400' : 'text-slate-500'} />
               <span>Sort</span>
               {(sortBy !== 'default' || groupBy !== 'none') && (
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d8a72]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-teal-brand" />
               )}
             </button>
           )}
@@ -711,7 +699,7 @@ export const TasksPage = ({
       {isMobileFilterOpen &&
         createPortal(
           <div
-            className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in"
+            className="fixed inset-0 z-100 bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in"
             onClick={() => setIsMobileFilterOpen(false)}
           >
             <div
@@ -721,7 +709,7 @@ export const TasksPage = ({
               {/* Header */}
               <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-[#0d8a72] dark:text-emerald-400">
+                  <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-teal-brand dark:text-emerald-400">
                     <Filter size={18} />
                   </div>
                   <div>
@@ -748,7 +736,7 @@ export const TasksPage = ({
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="w-full text-xs rounded-xl p-2.5 font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#0d8a72] cursor-pointer"
+                    className="w-full text-xs rounded-xl p-2.5 font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-teal-brand cursor-pointer"
                   >
                     <option value="NOT_COMPLETED">Not Completed</option>
                     <option value="ALL">All Statuses</option>
@@ -767,7 +755,7 @@ export const TasksPage = ({
                   <select
                     value={priorityFilter}
                     onChange={(e) => setPriorityFilter(e.target.value)}
-                    className="w-full text-xs rounded-xl p-2.5 font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#0d8a72] cursor-pointer"
+                    className="w-full text-xs rounded-xl p-2.5 font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-teal-brand cursor-pointer"
                   >
                     <option value="ALL">All Priorities</option>
                     <option value="LOW">Low</option>
@@ -785,7 +773,7 @@ export const TasksPage = ({
                   <select
                     value={effectiveCategoryFilter}
                     onChange={(e) => setCategoryFilter(e.target.value)}
-                    className="w-full text-xs rounded-xl p-2.5 font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#0d8a72] cursor-pointer"
+                    className="w-full text-xs rounded-xl p-2.5 font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-teal-brand cursor-pointer"
                   >
                     <option value="ALL">All Categories</option>
                     {categories.map((c) => (
@@ -805,7 +793,7 @@ export const TasksPage = ({
                     <select
                       value={effectiveGoalFilter}
                       onChange={(e) => setGoalFilter(e.target.value)}
-                      className="w-full text-xs rounded-xl p-2.5 font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#0d8a72] cursor-pointer"
+                      className="w-full text-xs rounded-xl p-2.5 font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-teal-brand cursor-pointer"
                     >
                       <option value="ALL">All Goals</option>
                       {goals.map((g) => (
@@ -826,7 +814,7 @@ export const TasksPage = ({
                     <select
                       value={effectiveCourseFilter}
                       onChange={(e) => setCourseFilter(e.target.value)}
-                      className="w-full text-xs rounded-xl p-2.5 font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#0d8a72] cursor-pointer"
+                      className="w-full text-xs rounded-xl p-2.5 font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-teal-brand cursor-pointer"
                     >
                       <option value="ALL">All Courses</option>
                       {courses.map((cr) => (
@@ -861,7 +849,7 @@ export const TasksPage = ({
                         type="checkbox"
                         checked={hideCompleted}
                         onChange={(e) => setHideCompleted(e.target.checked)}
-                        className="w-4 h-4 text-[#0d8a72] rounded focus:ring-[#0d8a72] cursor-pointer"
+                        className="w-4 h-4 text-teal-brand rounded focus:ring-teal-brand cursor-pointer"
                       />
                     </label>
                   </div>
@@ -881,7 +869,7 @@ export const TasksPage = ({
                 <button
                   type="button"
                   onClick={() => setIsMobileFilterOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-[#0d8a72] hover:bg-[#0b735f] text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-teal-brand hover:bg-[#0b735f] text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
                 >
                   Done ({filteredTasks.length} tasks)
                 </button>
@@ -895,7 +883,7 @@ export const TasksPage = ({
       {isMobileSortOpen &&
         createPortal(
           <div
-            className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in"
+            className="fixed inset-0 z-100 bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in"
             onClick={() => setIsMobileSortOpen(false)}
           >
             <div
@@ -905,7 +893,7 @@ export const TasksPage = ({
               {/* Header */}
               <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-[#0d8a72] dark:text-emerald-400">
+                  <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-teal-brand dark:text-emerald-400">
                     <ArrowUpDown size={18} />
                   </div>
                   <div>
@@ -932,7 +920,7 @@ export const TasksPage = ({
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="w-full text-xs rounded-xl p-2.5 font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#0d8a72] cursor-pointer"
+                    className="w-full text-xs rounded-xl p-2.5 font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-teal-brand cursor-pointer"
                   >
                     <option value="default">Default</option>
                     <option value="due_date">Due Date</option>
@@ -950,7 +938,7 @@ export const TasksPage = ({
                   <select
                     value={groupBy}
                     onChange={(e) => setGroupBy(e.target.value)}
-                    className="w-full text-xs rounded-xl p-2.5 font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#0d8a72] cursor-pointer"
+                    className="w-full text-xs rounded-xl p-2.5 font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-teal-brand cursor-pointer"
                   >
                     <option value="none">None</option>
                     <option value="status">By Status</option>
@@ -978,7 +966,7 @@ export const TasksPage = ({
                 <button
                   type="button"
                   onClick={() => setIsMobileSortOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-[#0d8a72] hover:bg-[#0b735f] text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-teal-brand hover:bg-[#0b735f] text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
                 >
                   Done
                 </button>
@@ -1012,11 +1000,10 @@ export const TasksPage = ({
                 onDragOver={(e) => handleDragOver(e, column.id)}
                 onDragLeave={(e) => handleDragLeave(e, column.id)}
                 onDrop={(e) => handleDrop(e, column.id)}
-                className={`rounded-3xl p-4 flex flex-col gap-3.5 min-h-[160px] md:min-h-[500px] transition-all duration-200 ${
-                  isColumnHovered
-                    ? 'border-2 border-dashed border-[#0d8a72] dark:border-teal-400 bg-teal-500/10 dark:bg-teal-950/30 scale-[1.01] shadow-md shadow-teal-700/10'
+                className={`rounded-3xl p-4 flex flex-col gap-3.5 min-h-40 md:min-h-125 transition-all duration-200 ${isColumnHovered
+                    ? 'border-2 border-dashed border-teal-brand dark:border-teal-400 bg-teal-500/10 dark:bg-teal-950/30 scale-[1.01] shadow-md shadow-teal-700/10'
                     : 'bg-slate-100/70 dark:bg-slate-900/40 border border-slate-200/80 dark:border-slate-800'
-                }`}
+                  }`}
               >
                 {/* Column Header */}
                 <div className={`flex items-center justify-between pb-2.5 border-b-2 ${column.color}`}>
@@ -1037,7 +1024,7 @@ export const TasksPage = ({
 
                 {/* Drop Zone Placeholder Indicator */}
                 {isColumnHovered && !isDraggingCurrentCol && (
-                  <div className="flex items-center justify-center gap-2 p-3 rounded-2xl border-2 border-dashed border-[#0d8a72] dark:border-teal-400 bg-[#0d8a72]/15 text-[#0d8a72] dark:text-teal-300 text-xs font-bold animate-pulse">
+                  <div className="flex items-center justify-center gap-2 p-3 rounded-2xl border-2 border-dashed border-teal-brand dark:border-teal-400 bg-teal-brand/15 text-teal-brand dark:text-teal-300 text-xs font-bold animate-pulse">
                     <span>Drop here to set as {column.label}</span>
                   </div>
                 )}
@@ -1076,7 +1063,7 @@ export const TasksPage = ({
                               [column.id]: (prev[column.id] || 50) + 50,
                             }))
                           }
-                          className="w-full py-2.5 px-3 text-xs font-bold text-[#0d8a72] dark:text-teal-400 hover:bg-[#0d8a72]/10 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl transition-all cursor-pointer shadow-2xs mt-1"
+                          className="w-full py-2.5 px-3 text-xs font-bold text-teal-brand dark:text-teal-400 hover:bg-teal-brand/10 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl transition-all cursor-pointer shadow-2xs mt-1"
                         >
                           Load more in {column.label} (+50)
                         </button>
@@ -1122,18 +1109,17 @@ export const TasksPage = ({
                             <button
                               type="button"
                               onClick={() => onStatusChange(task.id, isDone ? 'TODO' : 'COMPLETED')}
-                              className={`mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center transition-all cursor-pointer shrink-0 border ${
-                                isDone
+                              className={`mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center transition-all cursor-pointer shrink-0 border ${isDone
                                   ? 'bg-emerald-600 border-emerald-600 text-white shadow-xs'
-                                  : 'border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/80 hover:border-[#0d8a72]'
-                              }`}
+                                  : 'border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/80 hover:border-teal-brand'
+                                }`}
                               title={isDone ? 'Mark as TODO' : 'Mark as Completed'}
                             >
                               {isDone && <Check size={14} strokeWidth={3} />}
                             </button>
                           )}
                           <div className="flex-1 min-w-0">
-                            <h4 className={`font-bold text-sm text-slate-900 dark:text-slate-100 break-words [overflow-wrap:anywhere] ${isDone ? 'line-through text-slate-400 dark:text-slate-500 font-medium' : ''}`}>
+                            <h4 className={`font-bold text-sm text-slate-900 dark:text-slate-100 wrap-break-word [overflow-wrap:anywhere] ${isDone ? 'line-through text-slate-400 dark:text-slate-500 font-medium' : ''}`}>
                               {task.title}
                             </h4>
                             {task.description && (
@@ -1144,7 +1130,7 @@ export const TasksPage = ({
                                 {assignedCourse && (
                                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 flex items-center gap-1">
                                     <span>🎓</span>
-                                    <span className="truncate max-w-[120px]">{assignedCourse.title}</span>
+                                    <span className="truncate max-w-30">{assignedCourse.title}</span>
                                   </span>
                                 )}
                                 {assignedGoal && (
@@ -1157,7 +1143,7 @@ export const TasksPage = ({
                                     }}
                                   >
                                     <span>{assignedGoal.icon || '🎯'}</span>
-                                    <span className="truncate max-w-[120px]">{assignedGoal.title}</span>
+                                    <span className="truncate max-w-30">{assignedGoal.title}</span>
                                   </span>
                                 )}
                               </div>
@@ -1194,7 +1180,7 @@ export const TasksPage = ({
                             <button
                               type="button"
                               onClick={() => onEditTask(task)}
-                              className="text-xs text-[#0d8a72] dark:text-teal-400 font-bold hover:underline cursor-pointer"
+                              className="text-xs text-teal-brand dark:text-teal-400 font-bold hover:underline cursor-pointer"
                             >
                               Edit
                             </button>
@@ -1217,7 +1203,7 @@ export const TasksPage = ({
 
           {/* Desktop Table View (>= md) */}
           <div className="hidden md:block overflow-x-auto">
-            <table className="w-full min-w-[620px] text-left text-sm text-slate-700 dark:text-slate-300">
+            <table className="w-full min-w-155 text-left text-sm text-slate-700 dark:text-slate-300">
               <thead className="bg-slate-50 dark:bg-slate-950/60 text-xs uppercase text-slate-500 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800">
                 <tr>
                   <th className="px-5 py-4">Task</th>
@@ -1259,7 +1245,7 @@ export const TasksPage = ({
                         return (
                           <tr key={task.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
                             <td className="px-5 py-4 max-w-xs">
-                              <div className="font-bold text-slate-900 dark:text-slate-100 break-words [overflow-wrap:anywhere] line-clamp-2">{task.title}</div>
+                              <div className="font-bold text-slate-900 dark:text-slate-100 wrap-break-word [overflow-wrap:anywhere] line-clamp-2">{task.title}</div>
                               {task.description && (
                                 <div className="text-xs text-slate-500 dark:text-slate-400 truncate max-w-xs">{task.description}</div>
                               )}
@@ -1268,7 +1254,7 @@ export const TasksPage = ({
                                   {assignedCourse && (
                                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 flex items-center gap-1">
                                       <span>🎓</span>
-                                      <span className="truncate max-w-[120px]">{assignedCourse.title}</span>
+                                      <span className="truncate max-w-30">{assignedCourse.title}</span>
                                     </span>
                                   )}
                                   {assignedGoal && (
@@ -1281,60 +1267,60 @@ export const TasksPage = ({
                                       }}
                                     >
                                       <span>{assignedGoal.icon || '🎯'}</span>
-                                      <span className="truncate max-w-[120px]">{assignedGoal.title}</span>
+                                      <span className="truncate max-w-30">{assignedGoal.title}</span>
                                     </span>
                                   )}
                                 </div>
                               )}
                             </td>
-                          <td className="px-5 py-4">
-                            <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/40 text-[#0d8a72] dark:text-teal-300 border border-teal-200 dark:border-teal-800/60 whitespace-nowrap">
-                              {STATUS_LABELS[task.status] || task.status.replace('_', ' ')}
-                            </span>
-                          </td>
-                          <td className="px-5 py-4">
-                            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                              {task.priority}
-                            </span>
-                          </td>
-                          <td className="px-5 py-4">
-                            {task.category_name ? (
-                              <span
-                                className="text-xs font-bold px-2.5 py-0.5 rounded-md border"
-                                style={{
-                                  backgroundColor: `${task.category_color || '#0d8a72'}15`,
-                                  borderColor: `${task.category_color || '#0d8a72'}40`,
-                                  color: task.category_color || '#0d8a72',
-                                }}
-                              >
-                                {task.category_name}
+                            <td className="px-5 py-4">
+                              <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/40 text-teal-brand dark:text-teal-300 border border-teal-200 dark:border-teal-800/60 whitespace-nowrap">
+                                {STATUS_LABELS[task.status] || task.status.replace('_', ' ')}
                               </span>
-                            ) : (
-                              <span className="text-xs text-slate-400">—</span>
-                            )}
-                          </td>
-                          <td className="px-5 py-4 text-xs text-slate-500 dark:text-slate-400 font-medium">
-                            {task.due_date ? new Date(task.due_date).toLocaleDateString() : '—'}
-                          </td>
-                          <td className="px-5 py-4 text-right">
-                            <div className="flex items-center justify-end gap-1">
-                              <IconActionButton
-                                variant="edit"
-                                onClick={() => onEditTask(task)}
-                                title="Edit task"
-                              />
-                              <IconActionButton
-                                variant="delete"
-                                onClick={() => handleDeleteRequest(task)}
-                                title="Delete task"
-                              />
-                            </div>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </Fragment>
-                ))
+                            </td>
+                            <td className="px-5 py-4">
+                              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                {task.priority}
+                              </span>
+                            </td>
+                            <td className="px-5 py-4">
+                              {task.category_name ? (
+                                <span
+                                  className="text-xs font-bold px-2.5 py-0.5 rounded-md border"
+                                  style={{
+                                    backgroundColor: `${task.category_color || '#0d8a72'}15`,
+                                    borderColor: `${task.category_color || '#0d8a72'}40`,
+                                    color: task.category_color || '#0d8a72',
+                                  }}
+                                >
+                                  {task.category_name}
+                                </span>
+                              ) : (
+                                <span className="text-xs text-slate-400">—</span>
+                              )}
+                            </td>
+                            <td className="px-5 py-4 text-xs text-slate-500 dark:text-slate-400 font-medium">
+                              {task.due_date ? new Date(task.due_date).toLocaleDateString() : '—'}
+                            </td>
+                            <td className="px-5 py-4 text-right">
+                              <div className="flex items-center justify-end gap-1">
+                                <IconActionButton
+                                  variant="edit"
+                                  onClick={() => onEditTask(task)}
+                                  title="Edit task"
+                                />
+                                <IconActionButton
+                                  variant="delete"
+                                  onClick={() => handleDeleteRequest(task)}
+                                  title="Delete task"
+                                />
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </Fragment>
+                  ))
                 )}
               </tbody>
             </table>
@@ -1351,7 +1337,7 @@ export const TasksPage = ({
                 variant="secondary"
                 size="sm"
                 onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                className="gap-2 text-xs font-bold shadow-xs hover:border-[#0d8a72] cursor-pointer"
+                className="gap-2 text-xs font-bold shadow-xs hover:border-teal-brand cursor-pointer"
               >
                 <span>Load More Tasks (+50)</span>
               </Button>

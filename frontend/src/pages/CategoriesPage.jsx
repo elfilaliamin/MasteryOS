@@ -52,7 +52,7 @@ export const CategoriesPage = ({ categories = [], onCreateCategory, onDeleteCate
       {/* Add New Category - Full Width Top Block */}
       <Card className="p-5 sm:p-6 bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 rounded-3xl shadow-xs">
         <div className="flex items-center gap-2 pb-3.5 mb-4 border-b border-slate-100 dark:border-slate-800">
-          <span className="p-2 rounded-xl bg-teal-50 dark:bg-teal-950/40 text-[#0d8a72] dark:text-teal-400">
+          <span className="p-2 rounded-xl bg-teal-50 dark:bg-teal-950/40 text-teal-brand dark:text-teal-400">
             <Tags size={18} />
           </span>
           <div>
@@ -108,7 +108,7 @@ export const CategoriesPage = ({ categories = [], onCreateCategory, onDeleteCate
             variant="primary"
             size="md"
             isLoading={isCreating}
-            className="gap-2 shrink-0 h-[42px] px-6"
+            className="gap-2 shrink-0 h-10.5 px-6"
           >
             <Plus size={16} />
             <span>Create Category</span>
@@ -137,7 +137,7 @@ export const CategoriesPage = ({ categories = [], onCreateCategory, onDeleteCate
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <span
-                    className="w-4 h-4 rounded-full flex-shrink-0 shadow-2xs ring-2 ring-white dark:ring-slate-900"
+                    className="w-4 h-4 rounded-full shrink-0 shadow-2xs ring-2 ring-white dark:ring-slate-900"
                     style={{ backgroundColor: cat.color }}
                   />
                   <div className="flex items-center gap-3 truncate">
