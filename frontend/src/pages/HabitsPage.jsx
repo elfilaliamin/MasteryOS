@@ -413,7 +413,7 @@ export const HabitsPage = ({
               onClick={onOpenNewHabit}
               className="flex items-center justify-center gap-2 px-5 py-2 rounded-full text-xs font-bold border-2 border-[#0d8a72] dark:border-teal-400 text-[#0d8a72] dark:text-teal-400 hover:bg-[#0d8a72] hover:text-white dark:hover:bg-teal-500 dark:hover:text-slate-950 transition-all cursor-pointer shadow-xs active:scale-95 shrink-0 self-stretch sm:self-auto"
             >
-              <Plus size={15} strokeWidth={2.5} />
+              <Plus size={16} />
               <span>Add Habit</span>
             </button>
           </div>
@@ -502,8 +502,8 @@ export const HabitsPage = ({
 
             <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
               <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 text-[11px] sm:text-xs">
-                <TrendingUp size={13} />
-                <span>Up {Math.min(periodAchievement.percent, 24)}% vs baseline</span>
+                <TrendingUp size={14} />
+                <span>{periodAchievement.percent > 0 ? 'Consistency in progress' : 'Start checking off habits'}</span>
               </span>
               <span className="text-slate-800 dark:text-slate-200 font-mono text-[11px] sm:text-xs">
                 {periodAchievement.percent}% achieved

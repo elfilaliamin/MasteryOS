@@ -363,8 +363,10 @@ export const FocusPage = ({
                 <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
                   <Sparkles size={13} /> All daily objectives crushed! Outstanding discipline today.
                 </span>
-              ) : progressPercent >= 50 ? (
+              ) : progressPercent > 50 ? (
                 'Over halfway through today’s checklist! Maintain the momentum.'
+              ) : progressPercent === 50 ? (
+                'Halfway through today’s checklist! Keep going.'
               ) : totalItemsCount === 0 ? (
                 'No items scheduled yet. Add your first task or habit to focus on today.'
               ) : (
@@ -431,7 +433,10 @@ export const FocusPage = ({
 
         {/* Quick count indicator */}
         <span className="hidden sm:inline-block text-xs font-semibold text-slate-400 dark:text-slate-500">
-          Showing {displayTasks.length + displayHabits.length} items
+          {(() => {
+            const count = displayTasks.length + displayHabits.length;
+            return `Showing ${count} ${count === 1 ? 'item' : 'items'}`;
+          })()}
         </span>
       </div>
 
@@ -490,9 +495,9 @@ export const FocusPage = ({
 
                     {/* Task Content */}
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
+                      <div className="flex items-start gap-2 flex-wrap min-w-0">
                         <p
-                          className={`text-sm font-bold transition-colors ${
+                          className={`text-sm font-bold transition-colors break-words [overflow-wrap:anywhere] min-w-0 ${
                             isDone
                               ? 'line-through text-slate-400 dark:text-slate-500 font-medium'
                               : 'text-slate-900 dark:text-slate-100 group-hover:text-[#0d8a72] dark:group-hover:text-teal-400'

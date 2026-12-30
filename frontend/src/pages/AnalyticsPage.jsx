@@ -22,7 +22,16 @@ export const AnalyticsPage = ({ tasks = [], goals = [], courses = [], stats = {}
   const inReview = stats.in_review_count !== undefined ? stats.in_review_count : tasks.filter((t) => t.status === 'IN_REVIEW').length;
   const todo = stats.todo_count !== undefined ? stats.todo_count : tasks.filter((t) => t.status === 'TODO').length;
   const urgent = stats.urgent_count !== undefined ? stats.urgent_count : tasks.filter((t) => t.priority === 'URGENT' && t.status !== 'COMPLETED').length;
-  const overdue = stats.overdue_count !== undefined ? stats.overdue_count : tasks.filter((t) => t.due_date && new Date(t.due_date) < new Date() && t.status !== 'COMPLETED').length;
+  const todayStart = new Date();
+  todayStart.setHours(0, 0, 0, 0);
+  const overdue = stats.overdue_count !== undefined
+    ? stats.overdue_count
+    : tasks.filter((t) => {
+        if (!t.due_date || t.status === 'COMPLETED') return false;
+        const due = new Date(t.due_date);
+        due.setHours(0, 0, 0, 0);
+        return due < todayStart;
+      }).length;
 
   const completionRate = total > 0 ? Math.round((completed / total) * 100) : 0;
 

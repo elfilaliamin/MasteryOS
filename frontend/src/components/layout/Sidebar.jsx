@@ -69,9 +69,9 @@ export const Sidebar = ({ isMobileOpen, onCloseMobile }) => {
   ];
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-white dark:bg-slate-900 border-r border-slate-200/90 dark:border-slate-800 w-64 p-5 select-none transition-colors overflow-y-auto">
+    <div className="flex flex-col h-full bg-white dark:bg-slate-900 border-r border-slate-200/90 dark:border-slate-800 w-64 p-4 select-none transition-colors overflow-y-auto">
       {/* Brand Header inspired by Khademni */}
-      <div className="flex items-center justify-between px-2 py-3 mb-5">
+      <div className="flex items-center justify-between px-2 py-2 mb-3">
         <div className="flex items-center gap-2.5">
           <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-[#0d8a72] to-emerald-500 flex items-center justify-center shadow-md shadow-teal-700/20">
             <Sparkles className="text-white" size={20} />
@@ -99,7 +99,7 @@ export const Sidebar = ({ isMobileOpen, onCloseMobile }) => {
       </div>
 
       {/* Main Navigation */}
-      <nav className="flex-1 space-y-1.5">
+      <nav className="flex-1 space-y-1">
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
@@ -109,7 +109,7 @@ export const Sidebar = ({ isMobileOpen, onCloseMobile }) => {
               end={item.path === '/'}
               onClick={onCloseMobile}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 ${
+                `flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-150 ${
                   isActive
                     ? 'bg-[#0d8a72] text-white shadow-sm shadow-teal-900/10'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60'

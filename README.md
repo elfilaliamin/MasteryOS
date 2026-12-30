@@ -33,9 +33,17 @@ MasteryOS is a modern, high-performance web application designed to help individ
   - 20 Executive mastery tiers with infinite dynamic rank progression past Level 20.
   - Connected habit streak XP rewards (+15 XP/day + milestone streak multipliers).
   - Unlockable prestige executive titles and psychological progress gradient previews.
+- **⚡ Focus Mode**:
+  - Dedicated daily execution view combining today's tasks and active habits with a built-in Pomodoro timer.
+- **🔥 Habits Tracker**:
+  - Daily/weekly/monthly/yearly consistency views, active/paused status filters, and streak tracking.
 - **🔊 Interactive Audio & Soundscapes Engine**:
   - Zero-dependency native Web Audio API micro-sounds for positive actions (completing tasks, advancing lessons, completing courses, checking habits, and level-ups).
   - Instant quick-mute toggles in Navbar/Sidebar, master volume slider, and interactive sound previews in Settings.
+- **🛡️ Safe UX & Unified Icon System**:
+  - Styled confirmation popups (`ConfirmModal`) before deleting goals, courses, tasks, habits, and categories.
+  - Centralized icon scale and reusable action buttons (`frontend/src/constants/icons.js`, `IconActionButton`).
+  - See [enhance_ui_ux.md](enhance_ui_ux.md) for the live QA audit checklist and remaining items.
 - **⚙️ Complete Customization**:
   - Configurable dashboard layout order, category management (Personal, Work, School), audio preferences, and persistent user settings.
 

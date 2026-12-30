@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Modal } from '../ui/Modal';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
@@ -29,11 +29,15 @@ const TaskFormContent = ({
   );
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const errorRef = useRef(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!title.trim()) {
       setError('Task title is required');
+      requestAnimationFrame(() => {
+        errorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
       return;
     }
 
@@ -62,7 +66,11 @@ const TaskFormContent = ({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-left">
       {error && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs font-medium">
+        <div
+          ref={errorRef}
+          role="alert"
+          className="flex items-center gap-2 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs font-medium"
+        >
           <AlertCircle size={16} />
           <span>{error}</span>
         </div>

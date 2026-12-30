@@ -398,7 +398,7 @@ const CourseFormContent = ({ course, tasks = [], onSubmit, onClose }) => {
         <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
           <span>Assign Tasks to this Course</span>
           <span className="text-[11px] text-[#0d8a72] dark:text-teal-400 font-semibold">
-            {selectedTaskIds.length} tasks selected
+            {selectedTaskIds.length} {selectedTaskIds.length === 1 ? 'task' : 'tasks'} selected
           </span>
         </label>
 

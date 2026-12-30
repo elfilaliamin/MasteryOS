@@ -153,9 +153,11 @@ export const DashboardPage = ({
       return false;
     }
   });
+  const [showStarterGuideOverride, setShowStarterGuideOverride] = useState(false);
 
   const toggleWorkspacePreference = (pref) => {
     setUserPrefersWorkspace(pref);
+    setShowStarterGuideOverride(!pref);
     try {
       localStorage.setItem('mastery_user_prefers_workspace', pref ? 'true' : 'false');
     } catch {
@@ -204,8 +206,8 @@ export const DashboardPage = ({
     );
   }
 
-  // Only show OnboardingGuide for genuine beginners who haven't leveled up and haven't opted for the workspace:
-  if (isBrandNewAccount || (!isExperiencedUser && !hasCompletedAllQuests && !userPrefersWorkspace)) {
+  // Show OnboardingGuide for brand-new accounts or when explicitly reopened via "View Starter Guide":
+  if (showStarterGuideOverride || isBrandNewAccount || (!isExperiencedUser && !hasCompletedAllQuests && !userPrefersWorkspace)) {
     return (
       <div className="flex flex-col gap-6 text-left">
         <OnboardingGuide
@@ -217,7 +219,7 @@ export const DashboardPage = ({
           onOpenNewCourse={onOpenNewCourse}
           onOpenNewTask={onOpenNewTask}
           onOpenNewHabit={onOpenNewHabit}
-          onSwitchToDashboard={!isBrandNewAccount ? () => toggleWorkspacePreference(true) : null}
+          onSwitchToDashboard={() => toggleWorkspacePreference(true)}
         />
       </div>
     );
@@ -435,7 +437,7 @@ export const DashboardPage = ({
                   {total}
                 </h3>
                 <p className="text-[11px] sm:text-xs text-slate-400 dark:text-slate-500 mt-0.5 truncate">
-                  Active items
+                  All tasks
                 </p>
               </div>
             </Card>
@@ -564,8 +566,8 @@ export const DashboardPage = ({
                     <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100 tracking-tight">
                       Today's Habits & Streaks
                     </h3>
-                    <span className="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/80 shadow-2xs">
-                      {completedHabitsCount} of {habits.length} Done ({habitsRate}%)
+                    <span className="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/80 shadow-2xs whitespace-nowrap">
+                      {completedHabitsCount} of {activeHabits.length} Done ({habitsRate}%)
                     </span>
                   </div>
                   <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
@@ -1050,8 +1052,8 @@ export const DashboardPage = ({
                                   <Check size={12} strokeWidth={3} className="opacity-0 group-hover/check:opacity-100 transition-opacity" />
                                 </button>
                               )}
-                              <div className="min-w-0">
-                                <div className="font-bold text-slate-900 dark:text-slate-100 hover:text-[#0d8a72] dark:hover:text-teal-400 transition-colors">
+                              <div className="min-w-0 max-w-[260px] sm:max-w-[320px]">
+                                <div className="font-bold text-slate-900 dark:text-slate-100 hover:text-[#0d8a72] dark:hover:text-teal-400 transition-colors break-words [overflow-wrap:anywhere] line-clamp-2">
                                   {item.title}
                                 </div>
                                 {item.description && (
@@ -1539,7 +1541,7 @@ export const DashboardPage = ({
                 <span className="truncate">Title: {playerStats.activeTitle?.name}</span>
               </span>
             </div>
-            <h3 className="text-lg sm:text-2xl font-black tracking-tight mt-1 truncate">
+            <h3 className="text-base sm:text-2xl font-black tracking-tight mt-1 leading-tight">
               Mastery Execution Dashboard
             </h3>
             <p className="text-xs text-teal-100/90 mt-0.5 line-clamp-2 sm:line-clamp-none">

@@ -93,6 +93,8 @@ export const RegisterPage = () => {
             <Input
               label="Full Name"
               type="text"
+              name="fullName"
+              autoComplete="name"
               icon={User}
               placeholder="e.g., Alex Mercer"
               value={fullName}
@@ -103,6 +105,8 @@ export const RegisterPage = () => {
             <Input
               label="Email Address"
               type="email"
+              name="email"
+              autoComplete="email"
               icon={Mail}
               placeholder="you@example.com"
               value={email}
@@ -114,6 +118,8 @@ export const RegisterPage = () => {
               <Input
                 label="Password"
                 type="password"
+                name="password"
+                autoComplete="new-password"
                 icon={Lock}
                 placeholder="At least 6 characters"
                 value={password}
@@ -148,6 +154,8 @@ export const RegisterPage = () => {
             <Input
               label="Confirm Password"
               type="password"
+              name="confirmPassword"
+              autoComplete="new-password"
               icon={Lock}
               placeholder="Repeat your password"
               value={confirmPassword}

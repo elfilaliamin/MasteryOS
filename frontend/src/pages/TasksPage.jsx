@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { TaskCard } from '../components/tasks/TaskCard';
 import { Button } from '../components/ui/Button';
 import { ConfirmModal } from '../components/ui/ConfirmModal';
+import { IconActionButton } from '../components/ui/IconActionButton';
 import {
   LayoutGrid,
   List,
@@ -16,6 +17,13 @@ import {
   Search,
   Check,
 } from 'lucide-react';
+
+const STATUS_LABELS = {
+  TODO: 'To Do',
+  IN_PROGRESS: 'In Progress',
+  IN_REVIEW: 'In Review',
+  COMPLETED: 'Completed',
+};
 
 const PRIORITY_WEIGHTS = { URGENT: 4, HIGH: 3, MEDIUM: 2, LOW: 1 };
 const STATUS_ORDER = { TODO: 1, IN_PROGRESS: 2, IN_REVIEW: 3, COMPLETED: 4 };
@@ -633,7 +641,7 @@ export const TasksPage = ({
                 • Completed hidden
               </span>
             )}
-            <span>Showing {Math.min(visibleCount, filteredTasks.length)} of {filteredTasks.length} tasks</span>
+            <span>Showing {Math.min(visibleCount, filteredTasks.length)} of {tasks.length} {tasks.length === 1 ? 'task' : 'tasks'}</span>
           </div>
         </div>
       )}
@@ -1125,7 +1133,7 @@ export const TasksPage = ({
                             </button>
                           )}
                           <div className="flex-1 min-w-0">
-                            <h4 className={`font-bold text-sm text-slate-900 dark:text-slate-100 ${isDone ? 'line-through text-slate-400 dark:text-slate-500 font-medium' : ''}`}>
+                            <h4 className={`font-bold text-sm text-slate-900 dark:text-slate-100 break-words [overflow-wrap:anywhere] ${isDone ? 'line-through text-slate-400 dark:text-slate-500 font-medium' : ''}`}>
                               {task.title}
                             </h4>
                             {task.description && (
@@ -1250,8 +1258,8 @@ export const TasksPage = ({
 
                         return (
                           <tr key={task.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
-                            <td className="px-5 py-4">
-                              <div className="font-bold text-slate-900 dark:text-slate-100">{task.title}</div>
+                            <td className="px-5 py-4 max-w-xs">
+                              <div className="font-bold text-slate-900 dark:text-slate-100 break-words [overflow-wrap:anywhere] line-clamp-2">{task.title}</div>
                               {task.description && (
                                 <div className="text-xs text-slate-500 dark:text-slate-400 truncate max-w-xs">{task.description}</div>
                               )}
@@ -1280,8 +1288,8 @@ export const TasksPage = ({
                               )}
                             </td>
                           <td className="px-5 py-4">
-                            <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/40 text-[#0d8a72] dark:text-teal-300 border border-teal-200 dark:border-teal-800/60">
-                              {task.status.replace('_', ' ')}
+                            <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/40 text-[#0d8a72] dark:text-teal-300 border border-teal-200 dark:border-teal-800/60 whitespace-nowrap">
+                              {STATUS_LABELS[task.status] || task.status.replace('_', ' ')}
                             </span>
                           </td>
                           <td className="px-5 py-4">
@@ -1309,19 +1317,17 @@ export const TasksPage = ({
                             {task.due_date ? new Date(task.due_date).toLocaleDateString() : '—'}
                           </td>
                           <td className="px-5 py-4 text-right">
-                            <div className="flex items-center justify-end gap-2">
-                              <button
+                            <div className="flex items-center justify-end gap-1">
+                              <IconActionButton
+                                variant="edit"
                                 onClick={() => onEditTask(task)}
-                                className="text-xs text-[#0d8a72] dark:text-teal-400 font-bold hover:underline cursor-pointer"
-                              >
-                                Edit
-                              </button>
-                              <button
+                                title="Edit task"
+                              />
+                              <IconActionButton
+                                variant="delete"
                                 onClick={() => handleDeleteRequest(task)}
-                                className="text-xs text-rose-500 hover:underline font-bold cursor-pointer"
-                              >
-                                Delete
-                              </button>
+                                title="Delete task"
+                              />
                             </div>
                           </td>
                         </tr>

@@ -495,7 +495,7 @@ export const SettingsPage = ({
                       <Upload size={14} />
                       <span>Upload Photo</span>
                     </Button>
-                    <span className="text-[11px] text-slate-400">PNG, JPG, WebP</span>
+                    <span className="text-[11px] text-slate-400">PNG, JPG, WebP (max 5MB)</span>
                   </div>
 
                   {/* Preset Avatars */}
@@ -820,6 +820,7 @@ export const SettingsPage = ({
                 type="password"
                 icon={Lock}
                 placeholder="Enter current password"
+                autoComplete="current-password"
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 required
@@ -832,6 +833,7 @@ export const SettingsPage = ({
                     type="password"
                     icon={Lock}
                     placeholder="Enter new password (min. 6 chars)"
+                    autoComplete="new-password"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     required

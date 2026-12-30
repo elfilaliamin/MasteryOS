@@ -43,6 +43,13 @@ export const TaskCard = ({
     COMPLETED: 'Reopen',
   };
 
+  const statusDisplayLabel = {
+    TODO: 'To Do',
+    IN_PROGRESS: 'In Progress',
+    IN_REVIEW: 'In Review',
+    COMPLETED: 'Completed',
+  };
+
   const handleDragStart = (e) => {
     if (!isDraggable) return;
     setIsLocalDragging(true);
@@ -125,8 +132,8 @@ export const TaskCard = ({
       </div>
 
       {/* Task Title, Description, and Assigned Course & Goal */}
-      <div>
-        <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#0d8a72] dark:group-hover:text-teal-400 transition-colors line-clamp-2">
+      <div className="min-w-0">
+        <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#0d8a72] dark:group-hover:text-teal-400 transition-colors line-clamp-2 break-words [overflow-wrap:anywhere]">
           {task.title}
         </h4>
         {task.description && (
@@ -202,7 +209,7 @@ export const TaskCard = ({
               onStatusChange(task.id, nextStatusMap[task.status]);
             }}
             className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-[#0d8a72] dark:text-teal-300 hover:text-white bg-teal-50 dark:bg-teal-950/40 hover:bg-[#0d8a72] dark:hover:bg-[#0d8a72] rounded-lg border border-teal-200 dark:border-teal-800/60 transition-all cursor-pointer"
-            title={`Advance to ${nextStatusMap[task.status]}`}
+            title={`Move to ${statusDisplayLabel[nextStatusMap[task.status]] || nextStatusMap[task.status]}`}
           >
             <span>{nextStatusLabel[task.status]}</span>
             <ArrowRight size={11} />

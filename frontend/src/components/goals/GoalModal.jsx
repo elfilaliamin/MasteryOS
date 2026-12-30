@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Modal } from '../ui/Modal';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
+import { ENTITY_EMOJI_PRESETS } from '../../constants/icons';
 import { Calendar, AlertCircle, Check, Search } from 'lucide-react';
 
 const colorPresets = [
@@ -12,38 +13,6 @@ const colorPresets = [
   '#8b5cf6', // Purple
   '#ec4899', // Pink
   '#ef4444', // Red
-];
-
-// Flat list of icons including Health, Training, Development, and Milestones
-const GOAL_ICONS = [
-  // Health
-  { emoji: '🏃‍♂️', label: 'Running' },
-  { emoji: '🍎', label: 'Nutrition' },
-  { emoji: '💊', label: 'Wellness' },
-  { emoji: '❤️', label: 'Heart' },
-  { emoji: '🧘', label: 'Mindfulness' },
-  { emoji: '💧', label: 'Hydration' },
-  // Training
-  { emoji: '🏋️‍♂️', label: 'Workout' },
-  { emoji: '📚', label: 'Study' },
-  { emoji: '🥋', label: 'Martial' },
-  { emoji: '🎯', label: 'Target' },
-  { emoji: '🥊', label: 'Boxing' },
-  { emoji: '🚴', label: 'Cycling' },
-  // Development & Execution
-  { emoji: '💻', label: 'Coding' },
-  { emoji: '🚀', label: 'Deploy' },
-  { emoji: '⚡', label: 'Speed' },
-  { emoji: '🛠️', label: 'Engineering' },
-  { emoji: '🌐', label: 'Web' },
-  { emoji: '🤖', label: 'AI' },
-  // Milestones
-  { emoji: '🏆', label: 'Victory' },
-  { emoji: '🌟', label: 'Star' },
-  { emoji: '📈', label: 'Growth' },
-  { emoji: '💎', label: 'Prestige' },
-  { emoji: '🔥', label: 'Streak' },
-  { emoji: '💡', label: 'Idea' },
 ];
 
 const GoalFormContent = ({ goal, tasks = [], onSubmit, onClose }) => {
@@ -179,7 +148,7 @@ const GoalFormContent = ({ goal, tasks = [], onSubmit, onClose }) => {
 
         {/* Flat Icon Picker Grid */}
         <div className="grid grid-cols-6 sm:grid-cols-8 gap-2 p-2 rounded-2xl bg-slate-50/70 dark:bg-slate-950/40 border border-slate-200/80 dark:border-slate-800 max-h-48 overflow-y-auto">
-          {GOAL_ICONS.map((item) => (
+          {ENTITY_EMOJI_PRESETS.map((item) => (
             <button
               key={item.emoji}
               type="button"
@@ -208,6 +177,8 @@ const GoalFormContent = ({ goal, tasks = [], onSubmit, onClose }) => {
               key={c}
               type="button"
               onClick={() => setColor(c)}
+              aria-label={`Select color ${c}`}
+              title={c}
               className="w-7 h-7 rounded-full flex items-center justify-center transition-transform hover:scale-110 cursor-pointer"
               style={{ backgroundColor: c }}
             >
@@ -222,7 +193,7 @@ const GoalFormContent = ({ goal, tasks = [], onSubmit, onClose }) => {
         <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
           <span>Assign Tasks to this Goal</span>
           <span className="text-[11px] text-[#0d8a72] dark:text-teal-400 font-semibold">
-            {selectedTaskIds.length} tasks selected
+            {selectedTaskIds.length} {selectedTaskIds.length === 1 ? 'task' : 'tasks'} selected
           </span>
         </label>
 

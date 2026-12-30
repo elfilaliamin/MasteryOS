@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { Home, CheckSquare, Sparkles, Sun, Moon } from 'lucide-react';
-import { Button } from '../components/ui/Button';
 import { useTheme } from '../context/useTheme';
 
 export const NotFoundPage = () => {
@@ -58,18 +57,20 @@ export const NotFoundPage = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full">
-            <Link to="/" className="w-full">
-              <Button variant="primary" className="w-full justify-center">
-                <Home size={16} />
-                <span>Back to Dashboard</span>
-              </Button>
+            <Link
+              to="/"
+              className="w-full inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-150 bg-[#0d8a72] hover:bg-[#086f5b] text-white shadow-md shadow-teal-900/10 text-sm px-4 py-2.5 gap-2"
+            >
+              <Home size={16} />
+              <span>Back to Dashboard</span>
             </Link>
 
-            <Link to="/tasks" className="w-full">
-              <Button variant="outline" className="w-full justify-center">
-                <CheckSquare size={16} />
-                <span>Tasks Board</span>
-              </Button>
+            <Link
+              to="/tasks"
+              className="w-full inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-150 bg-transparent hover:bg-teal-50 dark:hover:bg-slate-800 text-[#0d8a72] dark:text-teal-400 border border-[#0d8a72] dark:border-teal-500 text-sm px-4 py-2.5 gap-2"
+            >
+              <CheckSquare size={16} />
+              <span>Tasks Board</span>
             </Link>
           </div>
         </div>

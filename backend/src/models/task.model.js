@@ -359,7 +359,7 @@ export const getAnalytics = async (userId) => {
         COUNT(CASE WHEN status = 'IN_REVIEW' THEN 1 END)::int as in_review_count,
         COUNT(CASE WHEN status = 'COMPLETED' THEN 1 END)::int as completed_count,
         COUNT(CASE WHEN priority = 'URGENT' AND status != 'COMPLETED' THEN 1 END)::int as urgent_count,
-        COUNT(CASE WHEN due_date < CURRENT_TIMESTAMP AND status != 'COMPLETED' THEN 1 END)::int as overdue_count
+        COUNT(CASE WHEN due_date::date < CURRENT_DATE AND status != 'COMPLETED' THEN 1 END)::int as overdue_count
        FROM tasks
        WHERE user_id = $1 AND is_archived = false`,
       [userId]
@@ -373,7 +373,8 @@ export const getAnalytics = async (userId) => {
   }
 
   const userTasks = (fallbackTasks.get(userId) || []).filter(t => !t.is_archived);
-  const now = new Date();
+  const todayStart = new Date();
+  todayStart.setHours(0, 0, 0, 0);
   return {
     total: userTasks.length,
     todo_count: userTasks.filter(t => t.status === 'TODO').length,
@@ -381,7 +382,12 @@ export const getAnalytics = async (userId) => {
     in_review_count: userTasks.filter(t => t.status === 'IN_REVIEW').length,
     completed_count: userTasks.filter(t => t.status === 'COMPLETED').length,
     urgent_count: userTasks.filter(t => t.priority === 'URGENT' && t.status !== 'COMPLETED').length,
-    overdue_count: userTasks.filter(t => t.due_date && new Date(t.due_date) < now && t.status !== 'COMPLETED').length
+    overdue_count: userTasks.filter(t => {
+      if (!t.due_date || t.status === 'COMPLETED') return false;
+      const due = new Date(t.due_date);
+      due.setHours(0, 0, 0, 0);
+      return due < todayStart;
+    }).length
   };
 };
 

@@ -65,6 +65,8 @@ export const LoginPage = () => {
             <Input
               label="Email Address"
               type="email"
+              name="email"
+              autoComplete="email"
               icon={Mail}
               placeholder="you@example.com"
               value={email}
@@ -75,6 +77,8 @@ export const LoginPage = () => {
             <Input
               label="Password"
               type="password"
+              name="password"
+              autoComplete="current-password"
               icon={Lock}
               placeholder="••••••••"
               value={password}

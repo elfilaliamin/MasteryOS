@@ -4,20 +4,18 @@ import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { ConfirmModal } from '../components/ui/ConfirmModal';
+import { IconActionButton } from '../components/ui/IconActionButton';
 import {
   Target,
   Plus,
   Calendar,
   CheckCircle2,
   Circle,
-  Edit2,
-  Trash2,
   ChevronDown,
   ChevronUp,
   Clock,
   Filter,
   Search,
-  AlertCircle,
   X,
   ArrowUpDown,
 } from 'lucide-react';
@@ -398,7 +396,7 @@ export const GoalsPage = ({
         </div>
 
         <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold shrink-0">
-          Showing {filteredGoals.length} of {totalGoals} goals
+          Showing {filteredGoals.length} of {totalGoals} {totalGoals === 1 ? 'goal' : 'goals'}
         </div>
       </div>
 
@@ -438,9 +436,7 @@ export const GoalsPage = ({
           )}
         </div>
 
-        <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
-          Showing {sortedGoals.length} of {totalGoals} goals
-        </div>
+        <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0" />
       </div>
 
       {/* Mobile View: Compact Filters Bar */}
@@ -757,7 +753,7 @@ export const GoalsPage = ({
 
                   {/* Middle: Due Date & Days Until Due */}
                   <div className="flex items-center gap-3 shrink-0">
-                    {goal.due_date ? (
+                    {goal.due_date && (
                       <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 font-medium">
                         <Calendar size={13} className="text-slate-400" />
                         <span>
@@ -768,11 +764,6 @@ export const GoalsPage = ({
                           })}
                         </span>
                       </div>
-                    ) : (
-                      <span className="text-xs text-slate-400 flex items-center gap-1">
-                        <Calendar size={13} />
-                        <span>No due date</span>
-                      </span>
                     )}
 
                     <span
@@ -823,21 +814,17 @@ export const GoalsPage = ({
                       {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                     </button>
 
-                    <button
+                    <IconActionButton
+                      variant="edit"
                       onClick={() => onEditGoal(goal)}
-                      className="p-1.5 text-slate-400 hover:text-[#0d8a72] dark:hover:text-teal-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                       title="Edit Goal"
-                    >
-                      <Edit2 size={14} />
-                    </button>
+                    />
 
-                    <button
+                    <IconActionButton
+                      variant="delete"
                       onClick={() => setGoalToDelete(goal)}
-                      className="p-1.5 text-slate-400 hover:text-rose-500 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                       title="Delete Goal"
-                    >
-                      <Trash2 size={14} />
-                    </button>
+                    />
                   </div>
                 </div>
 
@@ -855,7 +842,7 @@ export const GoalsPage = ({
 
                     {goal.assignedTasks.length === 0 ? (
                       <div className="text-center py-6 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
-                        <AlertCircle size={20} className="mx-auto text-slate-400 mb-1" />
+                        <Target size={20} className="mx-auto text-slate-400 mb-1" />
                         <p className="text-xs text-slate-500 dark:text-slate-400">
                           No tasks have been assigned to this goal yet.
                         </p>

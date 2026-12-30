@@ -2,12 +2,16 @@ import { useState } from 'react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
-import { Tags, Plus, Trash2, Check } from 'lucide-react';
+import { ConfirmModal } from '../components/ui/ConfirmModal';
+import { IconActionButton } from '../components/ui/IconActionButton';
+import { Tags, Plus, Check } from 'lucide-react';
+import { ICON_SIZE } from '../constants/icons';
 
 export const CategoriesPage = ({ categories = [], onCreateCategory, onDeleteCategory }) => {
   const [name, setName] = useState('');
   const [selectedColor, setSelectedColor] = useState('#0d8a72');
   const [isCreating, setIsCreating] = useState(false);
+  const [categoryToDelete, setCategoryToDelete] = useState(null);
 
   const colorPresets = [
     '#0d8a72', // Khademni Teal
@@ -154,19 +158,33 @@ export const CategoriesPage = ({ categories = [], onCreateCategory, onDeleteCate
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => onDeleteCategory(cat.id)}
-                    className="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors cursor-pointer"
+                  <IconActionButton
+                    variant="delete"
+                    size={ICON_SIZE.md}
+                    onClick={() => setCategoryToDelete(cat)}
                     title="Delete category"
-                  >
-                    <Trash2 size={16} />
-                  </button>
+                  />
                 </div>
               </div>
             ))}
           </div>
         )}
       </div>
+
+      {/* Delete Category Confirmation Modal */}
+      <ConfirmModal
+        isOpen={!!categoryToDelete}
+        onClose={() => setCategoryToDelete(null)}
+        onConfirm={() => {
+          if (categoryToDelete) {
+            onDeleteCategory(categoryToDelete.id);
+            setCategoryToDelete(null);
+          }
+        }}
+        title="Delete Category"
+        message={`Are you sure you want to delete "${categoryToDelete?.name}"? Tasks using this category will become uncategorized.`}
+        confirmText="Delete Category"
+      />
     </div>
   );
 };

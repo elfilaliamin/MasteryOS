@@ -3,7 +3,19 @@ import { Modal } from '../ui/Modal';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
 import { ConfirmModal } from '../ui/ConfirmModal';
-import { AlertCircle, Check, Clock, Trash2, Pause, Play } from 'lucide-react';
+import { ENTITY_EMOJI_PRESETS } from '../../constants/icons';
+import {
+  AlertCircle,
+  Check,
+  Clock,
+  Trash2,
+  Pause,
+  Play,
+  Sun,
+  Sunrise,
+  CloudSun,
+  Moon,
+} from 'lucide-react';
 
 const colorPresets = [
   '#0d8a72', // Khademni Teal
@@ -16,32 +28,11 @@ const colorPresets = [
   '#6366f1', // Indigo
 ];
 
-const HABIT_ICONS = [
-  { emoji: '💧', label: 'Hydration' },
-  { emoji: '🏃', label: 'Running' },
-  { emoji: '🧘', label: 'Meditation' },
-  { emoji: '💻', label: 'Coding' },
-  { emoji: '📚', label: 'Reading' },
-  { emoji: '🥗', label: 'Healthy Meal' },
-  { emoji: '🌅', label: 'Early Rise' },
-  { emoji: '💤', label: 'Sleep Quality' },
-  { emoji: '✍️', label: 'Journaling' },
-  { emoji: '⚡', label: 'Energy Sprint' },
-  { emoji: '🏋️‍♂️', label: 'Gym Workout' },
-  { emoji: '🚴', label: 'Cycling' },
-  { emoji: '🍎', label: 'Nutrition' },
-  { emoji: '🧠', label: 'Mindset' },
-  { emoji: '🚶', label: '10K Steps' },
-  { emoji: '🍵', label: 'Green Tea' },
-  { emoji: '🎯', label: 'Focus' },
-  { emoji: '🔋', label: 'Recharge' },
-];
-
 const TIME_OF_DAY_OPTIONS = [
-  { value: 'ANYTIME', label: 'Anytime', icon: '☀️' },
-  { value: 'MORNING', label: 'Morning', icon: '🌅' },
-  { value: 'AFTERNOON', label: 'Afternoon', icon: '🌤️' },
-  { value: 'EVENING', label: 'Evening', icon: '🌙' },
+  { value: 'ANYTIME', label: 'Anytime', icon: Sun },
+  { value: 'MORNING', label: 'Morning', icon: Sunrise },
+  { value: 'AFTERNOON', label: 'Afternoon', icon: CloudSun },
+  { value: 'EVENING', label: 'Evening', icon: Moon },
 ];
 
 const FREQUENCY_OPTIONS = [
@@ -145,7 +136,7 @@ const HabitFormContent = ({ habit, onSubmit, onDelete, onClose }) => {
           Habit Icon
         </label>
         <div className="grid grid-cols-6 sm:grid-cols-9 gap-1.5 max-h-36 overflow-y-auto p-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-          {HABIT_ICONS.map((item) => (
+          {ENTITY_EMOJI_PRESETS.map((item) => (
             <button
               key={item.emoji}
               type="button"
@@ -171,21 +162,24 @@ const HabitFormContent = ({ habit, onSubmit, onDelete, onClose }) => {
             <span>Time of Day</span>
           </label>
           <div className="grid grid-cols-2 gap-1.5">
-            {TIME_OF_DAY_OPTIONS.map((tod) => (
-              <button
-                key={tod.value}
-                type="button"
-                onClick={() => setTimeOfDay(tod.value)}
-                className={`py-1.5 px-2 rounded-xl text-xs font-medium border text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                  timeOfDay === tod.value
-                    ? 'border-[#0d8a72] bg-teal-50 dark:bg-teal-950/40 text-[#0d8a72] dark:text-teal-300 font-bold'
-                    : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
-                }`}
-              >
-                <span>{tod.icon}</span>
-                <span>{tod.label}</span>
-              </button>
-            ))}
+            {TIME_OF_DAY_OPTIONS.map((tod) => {
+              const TodIcon = tod.icon;
+              return (
+                <button
+                  key={tod.value}
+                  type="button"
+                  onClick={() => setTimeOfDay(tod.value)}
+                  className={`py-1.5 px-2 rounded-xl text-xs font-medium border text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                    timeOfDay === tod.value
+                      ? 'border-[#0d8a72] bg-teal-50 dark:bg-teal-950/40 text-[#0d8a72] dark:text-teal-300 font-bold'
+                      : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
+                  }`}
+                >
+                  <TodIcon size={14} className="shrink-0" />
+                  <span>{tod.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -218,6 +212,8 @@ const HabitFormContent = ({ habit, onSubmit, onDelete, onClose }) => {
               key={c}
               type="button"
               onClick={() => setColor(c)}
+              aria-label={`Select color ${c}`}
+              title={c}
               className="w-7 h-7 rounded-full flex items-center justify-center transition-transform hover:scale-110 cursor-pointer shadow-sm"
               style={{ backgroundColor: c }}
             >
@@ -307,7 +303,7 @@ const HabitFormContent = ({ habit, onSubmit, onDelete, onClose }) => {
         onClose={() => setIsConfirmOpen(false)}
         onConfirm={handleConfirmDelete}
         title="Delete Habit"
-        message={`Are you sure you want to delete "${habit?.title}"? This will permanently remove its streak logs.`}
+        message={`Are you sure you want to delete "${habit?.title}"? This will permanently remove its streak history.`}
         confirmText="Delete Habit"
       />
     </form>

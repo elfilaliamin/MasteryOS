@@ -328,7 +328,7 @@ export const CoursesPage = ({
         </div>
 
         <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold shrink-0">
-          Showing {filteredCourses.length} of {totalCourses} courses
+          Showing {filteredCourses.length} of {totalCourses} {totalCourses === 1 ? 'course' : 'courses'}
         </div>
       </div>
 
@@ -368,9 +368,7 @@ export const CoursesPage = ({
           )}
         </div>
 
-        <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
-          Showing {sortedCourses.length} of {totalCourses} courses
-        </div>
+        <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0" />
       </div>
 
       {/* Mobile View: Compact Filters Bar */}

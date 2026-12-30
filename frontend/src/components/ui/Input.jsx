@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 export const Input = ({
   label,
   error,
@@ -9,12 +11,21 @@ export const Input = ({
   className = '',
   required = false,
   rightElement,
+  id,
+  name,
+  autoComplete,
   ...props
 }) => {
+  const generatedId = useId();
+  const inputId = id || generatedId;
+
   return (
     <div className={`flex flex-col gap-1.5 text-left w-full ${className}`}>
       {label && (
-        <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 tracking-wide flex items-center justify-between">
+        <label
+          htmlFor={inputId}
+          className="text-xs font-semibold text-slate-700 dark:text-slate-300 tracking-wide flex items-center justify-between"
+        >
           <span>{label} {required && <span className="text-rose-500">*</span>}</span>
         </label>
       )}
@@ -25,6 +36,9 @@ export const Input = ({
           </div>
         )}
         <input
+          id={inputId}
+          name={name || inputId}
+          autoComplete={autoComplete}
           type={type}
           value={value}
           onChange={onChange}

@@ -71,7 +71,7 @@ export const LevelUpModal = ({ isOpen, onClose, levelData }) => {
           </p>
 
           <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 max-w-xs leading-relaxed">
-            Awesome work! By completing tasks, you earned XP and unlocked new titles and rank prestige!
+            Awesome work! By completing tasks, goals, courses, and habits, you earned XP and unlocked new titles and rank prestige!
           </p>
 
           <div className="mt-6 w-full p-3.5 rounded-2xl bg-teal-50 dark:bg-slate-800/60 border border-teal-100 dark:border-slate-700/80 flex items-center justify-between">
